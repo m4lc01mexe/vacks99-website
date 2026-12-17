@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacks99 artist site</title>
+<meta name="claude:search" content="Official one-page website for Vacks99, an Amapiano DJ and a producer and beatmaker across Amapiano, Afrobeats, Hip-Hop, R&amp;B and Pop. It shows his album Tshimologo with a spinnable vinyl and a tracklist that opens in a swipeable bottom sheet, the next gig with a live countdown and ticket prices, a swipeable photo gallery with a full-screen viewer, and booking details through his management agency. Black, white and red, like a DJ press kit or EPK with app-style motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#161616;--ink:#f5f2ee;--mute:#bdb6b0;--red:#ee000d;--btn:#d6000b;--line:#ffffff1f;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;width:100%;position:relative}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+body.lock{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(38px,6vw,60px);margin-bottom:22px}
+p{margin:0 0 14px;max-width:62ch}
+.band{padding-block:clamp(52px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer;font-size:16px;transition:transform .35s var(--spring),background .2s}
+.btn:active,.plat a:active,.links a:active,.track:active{transform:scale(.95);transition-duration:.1s}
+.btn.ghost{background:transparent;border-color:currentColor}
+.btn.dark{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.strip:focus-visible,.record:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kicker{color:var(--red);font-weight:700;font-size:18px;margin-bottom:10px}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+
+header{position:sticky;top:0;z-index:20;background:#0b0b0bee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
+.logo{font-family:Anton,Impact,sans-serif;font-size:28px;text-decoration:none}
+.logo span{color:var(--red)}
+nav{display:flex;gap:2px;position:relative;align-items:center}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;position:relative;z-index:1;transition:color .2s}
+nav .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:8px;background:#ffffff1a;transition:transform .45s var(--spring),width .45s var(--spring);pointer-events:none}
+nav a.book{background:var(--btn);color:#fff;margin-left:6px}
+@media(max-width:760px){nav a:not(.book),nav .ind{display:none}}
+
+.hero{background:var(--red);color:#0b0b0b;position:relative;overflow:hidden;padding:0;max-width:100vw}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(40px,6vw,80px) max(5vw,16px);position:relative;z-index:1}
+.hero h1{font-size:clamp(72px,20vw,190px);line-height:.86;color:#0b0b0b;display:flex}
+.hero h1 span{display:inline-block;animation:rise .8s var(--spring) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{from{transform:translateY(40%) rotate(4deg)}}
+.roles{font-size:clamp(19px,2.3vw,24px);font-weight:700;margin:26px 0 14px;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{border:2px solid #0b0b0b;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#0b0b0b}
+.hero .pic{align-self:stretch;position:relative;overflow:hidden}
+.hero .pic img{width:100%;height:112%;object-fit:cover;object-position:60% 40%;will-change:transform}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--red) 0,transparent 22%)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:1/1;max-height:62vh}.hero .pic::after{background:linear-gradient(0deg,var(--red) 0,transparent 30%)}.hero .txt{padding-top:8px}}
+
+.ticker{background:#0b0b0b;border-block:1px solid var(--line);overflow:hidden;padding:14px 0}
+.ticker div{display:flex;width:max-content;animation:marq 28s linear infinite}
+.ticker span{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,3vw,34px);padding:0 22px;white-space:nowrap}
+.ticker span:nth-child(even){color:var(--red)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.gig .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.tilt{perspective:900px}
+.poster{border-radius:16px;box-shadow:0 30px 60px #0009;transition:transform .5s var(--ease)}
+.gig h2{margin-bottom:10px}
+.when{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin-bottom:4px}
+.where{color:var(--mute);margin-bottom:22px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px;max-width:460px}
+.count div{background:var(--panel);border-radius:12px;padding:10px 6px;text-align:center;overflow:hidden}
+.count b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,5vw,46px);color:var(--red);line-height:1.05}
+.count b.tick{animation:roll .45s var(--spring)}
+@keyframes roll{from{transform:translateY(-60%)}}
+.count span{font-size:13px;color:var(--mute)}
+.count.big{display:block;font-family:Anton,Impact,sans-serif;font-size:48px;color:var(--red)}
+.tiers{display:grid;gap:8px;margin-bottom:24px}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--panel);border:1.5px solid transparent}
+.tier b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px}
+.tier small{grid-column:1;color:var(--mute);font-size:14px}
+.tier.now{border-color:var(--red);position:relative;overflow:hidden}
+.tier.now::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff14 50%,transparent 70%);transform:translateX(-100%);animation:shim 2.8s var(--ease) infinite}
+@keyframes shim{60%,100%{transform:translateX(100%)}}
+.tier.now em{font-style:normal;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px}
+.tier.over{opacity:.45}
+.tier.over b{text-decoration:line-through}
+@media(max-width:820px){.gig .wrap{grid-template-columns:1fr}.poster{max-width:440px}}
+
+.about{background:#f5f2ee;color:#0b0b0b}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px}
+.facts div{border-top:3px solid var(--red);padding-top:10px}
+.facts strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.1}
+.facts span{font-size:15px;color:#4a4541}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}.about img{max-width:440px}}
+
+.album{background:linear-gradient(180deg,#eeeeec,#bdbdbb);color:#0b0b0b}
+.album .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.deck{position:relative;aspect-ratio:1.28/1;max-width:600px}
+.sleeve{position:absolute;left:0;top:0;width:78%;aspect-ratio:1/1;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px #0006;z-index:2}
+.sleeve img{width:100%;height:100%;object-fit:cover}
+.record{position:absolute;top:2%;left:24%;width:74%;aspect-ratio:1/1;border-radius:50%;z-index:1;transition:left .7s var(--spring);touch-action:none;cursor:grab;background:radial-gradient(circle,#0000 0 31%,#111 31.5% 32.5%,#0000 33%),repeating-radial-gradient(circle,#151515 0 2px,#0b0b0b 2px 4px);box-shadow:0 20px 40px #0007}
+.record:active{cursor:grabbing}
+.deck.playing .record{left:30%}
+.record::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#0000 0 10%,#ffffff1c 14%,#0000 20% 55%,#ffffff12 60%,#0000 66%)}
+.label{position:absolute;inset:34%;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;color:#fff}
+.label b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(11px,1.6vw,17px);line-height:1}
+.label small{display:block;font-size:10px;font-weight:700}
+.hint{font-size:14px;color:#3d3d3b;margin-top:12px}
+.album h2{margin-bottom:6px}
+.album .by{font-size:19px;font-weight:700;margin-bottom:6px}
+.album .tag{color:#3d3d3b;margin-bottom:18px}
+.tracks{list-style:none;margin:0 0 22px;padding:0;border-top:1.5px solid #0b0b0b33}
+.track{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:14px 4px;border:0;border-bottom:1.5px solid #0b0b0b33;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .35s var(--spring),background .2s;min-height:64px}
+.track:hover{background:#0b0b0b0d}
+.track .n{font-family:Anton,Impact,sans-serif;font-size:22px;color:#0b0b0b80}
+.track strong{display:block;font-size:17px}
+.track small{display:block;color:#3d3d3b;font-size:14px}
+.eq{display:flex;gap:3px;align-items:end;height:18px;width:22px}
+.eq i{flex:1;background:var(--red);height:30%;border-radius:1px}
+.track.on .n{color:var(--red)}
+.track.on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.track.on .eq i:nth-child(2){animation-delay:-.3s}.track.on .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%{height:20%}50%{height:100%}100%{height:45%}}
+.listen{display:flex;flex-wrap:wrap;gap:10px}
+.album .btn.ghost{color:#0b0b0b}
+@media(max-width:860px){.album .wrap{grid-template-columns:1fr}}
+
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;margin:0 auto;bottom:0;width:min(100%,560px);max-height:88vh;overflow:auto;background:#141414;color:var(--ink);border-radius:22px 22px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom,0px));z-index:41;transform:translateY(105%);transition:transform .5s var(--spring);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet.drag{transition:none}
+.grab{display:block;width:100%;height:30px;border:0;background:none;cursor:grab;touch-action:none;position:relative}
+.grab::before{content:"";position:absolute;left:50%;top:10px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:#ffffff55}
+.sheet .num{color:var(--red);font-weight:700}
+.sheet h3{font-size:clamp(30px,6vw,40px);margin:4px 0 4px}
+.sheet .feat{color:var(--mute);margin-bottom:14px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sheet .nav2{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.sheet .nav2 button{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+
+.music .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.music .shot{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.plat{display:grid;gap:12px;margin-top:8px}
+.plat a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:var(--panel);text-decoration:none;border:1.5px solid var(--line);min-height:76px;transition:transform .35s var(--spring),border-color .2s}
+.plat a:hover{border-color:var(--red);transform:translateX(6px)}
+.plat svg{width:44px;height:44px}
+.plat strong{display:block;font-size:19px}
+.plat span{color:var(--mute);font-size:15px}
+.plat i{font-style:normal;font-size:22px;color:var(--red)}
+@media(max-width:820px){.music .wrap{grid-template-columns:1fr}.music .shot{max-width:440px;order:2}}
+
+.gallery{background:#000}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px;margin-bottom:22px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:transform .35s var(--spring),background .2s}
+.arrows button:hover{background:var(--red);border-color:var(--red)}
+.arrows button:active{transform:scale(.88)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;height:clamp(340px,56vh,540px);scroll-snap-align:start;margin:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--panel);cursor:zoom-in;transition:transform .4s var(--spring)}
+.strip button:active{transform:scale(.97)}
+.strip img{height:100%;width:auto;max-width:none;object-fit:cover}
+.viewer{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;touch-action:none;visibility:hidden}
+.viewer.open{opacity:1;pointer-events:auto;visibility:visible}
+.viewer img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .45s var(--spring),opacity .3s;user-select:none;-webkit-user-drag:none}
+.viewer.drag img{transition:none}
+.viewer button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+.vx{top:max(14px,env(safe-area-inset-top,0px));right:14px}
+.vp{left:14px;top:50%;margin-top:-24px}.vn{right:14px;top:50%;margin-top:-24px}
+.vc{position:absolute;bottom:max(16px,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;font-size:14px;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:9px;background:#fff5;transition:width .35s var(--spring),background .2s}
+.dots i.on{width:20px;background:var(--red)}
+
+.booking .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px)}
+.mgmt{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red);text-decoration:none;font-size:18px}
+dl{display:grid;gap:16px;margin:26px 0}
+dt{font-size:14px;color:var(--mute)}
+dd{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:700;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+dd a{text-decoration:none;border-bottom:2px solid var(--red)}
+dd button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);padding:clamp(18px,3vw,32px);border-radius:18px;align-content:start}
+form h3{grid-column:1/-1;font-size:30px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0b0b0b;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+input.bad{border-color:var(--red);animation:wig .4s}
+@keyframes wig{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+textarea{min-height:120px;resize:vertical}
+form>.btn{grid-column:1/-1;justify-self:start}
+#sent{grid-column:1/-1;display:none;background:#0b0b0b;border-left:4px solid var(--red);border-radius:12px;padding:16px;animation:pop .5s var(--spring)}
+@keyframes pop{from{transform:scale(.92)}}
+#sent pre{white-space:pre-wrap;font:14px/1.5 "DM Sans",sans-serif;margin:10px 0}
+#sent .row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.booking .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+
+#toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(200%);background:#f5f2ee;color:#0b0b0b;font-weight:700;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .5s var(--spring);box-shadow:0 10px 30px #0008;max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:none}
+
+.social{background:var(--red);color:#0b0b0b}
+.social .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.social h2{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none;transition:transform .35s var(--spring)}
+.links a:hover{transform:translateY(-3px)}
+.links svg{width:20px;height:20px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">VACKS<span>99</span></a>
+    <nav aria-label="Sections" id="nav">
+      <span class="ind" id="ind"></span>
+      <a href="#gig">Next gig</a>
+      <a href="#album">Tshimologo</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a class="book" href="#booking">Book</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div class="txt">
+      <h1 aria-label="VACKS99" id="name">VACKS99</h1>
+      <div class="roles">Amapiano DJ · Producer · Beatmaker</div>
+      <div class="chips"><span>Amapiano</span><span>Afrobeats</span><span>Hip-Hop</span><span>R&amp;B</span><span>Pop</span></div>
+      <div class="cta">
+        <a class="btn dark" href="#booking">Book Vacks99</a>
+        <a class="btn ghost" href="#album">Stream Tshimologo</a>
+      </div>
+    </div>
+    <div class="pic"><img id="heroimg" src="img/3208.jpg" alt="Vacks99 in silhouette against a red backdrop" fetchpriority="high"></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="gig" class="gig band">
+  <div class="wrap">
+    <div class="tilt"><img class="poster" id="poster" src="img/3193.jpg" alt="Pacers Live poster featuring Vacks 99 and Syke, 19 December at Pacers Venue, Thamaga, Botswana" loading="lazy"></div>
+    <div>
+      <div class="kicker" id="gigkicker">Next gig</div>
+      <h2>Pacers Live: Vacks 99 + Syke</h2>
+      <div class="when" id="gigwhen">Saturday 19 December 2026</div>
+      <div class="where">Pacers Venue, Thamaga, Botswana · 18+ · Presented by Pacers Experiential Events</div>
+      <div class="count" id="count">
+        <div><b id="cd-d">0</b><span>days</span></div>
+        <div><b id="cd-h">0</b><span>hours</span></div>
+        <div><b id="cd-m">0</b><span>mins</span></div>
+        <div><b id="cd-s">0</b><span>secs</span></div>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <a class="btn" href="https://www.instagram.com/20.four.7_/">Ticket info from management</a>
+    </div>
+  </div>
+</section>
+
+<section id="album" class="album band">
+  <div class="wrap">
+    <div>
+      <div class="deck" id="deck">
+        <div class="sleeve"><img src="img/3212.jpg" alt="Tshimologo back cover: Vacks99 and Syke Khoisan walking, with the tracklist" loading="lazy"></div>
+        <div class="record" id="record" role="img" aria-label="Tshimologo vinyl record, drag to spin" tabindex="0"><div class="label"><div><b>TSHIMOLOGO</b><small>VACKS99 · SYKE</small></div></div></div>
+      </div>
+      <p class="hint">Drag or flick the record to spin it. Tap a track to open it.</p>
+    </div>
+    <div>
+      <div class="kicker">Latest project · Out now</div>
+      <h2>Tshimologo</h2>
+      <div class="by">Vacks99 &amp; Syke Khoisan</div>
+      <p class="tag">Five tracks of soulful, faith-led private school Amapiano. 33 minutes, released 31 July 2026.</p>
+      <ol class="tracks" id="tracks"></ol>
+      <div class="listen">
+        <a class="btn" href="https://open.spotify.com/album/6qjS9zLu1gQQ7yMVbXdnwC">Spotify</a>
+        <a class="btn ghost" href="https://music.apple.com/bw/album/tshimologo/6820217122">Apple Music</a>
+        <a class="btn ghost" href="https://youtube.com/playlist?list=PLcYTagCNqvKM">YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title" aria-hidden="true">
+  <button class="grab" id="grab" type="button" aria-label="Close"></button>
+  <div class="num" id="s-num"></div>
+  <h3 id="s-title"></h3>
+  <div class="feat" id="s-feat"></div>
+  <p id="s-desc"></p>
+  <div class="row">
+    <a class="btn" href="https://open.spotify.com/album/6qjS9zLu1gQQ7yMVbXdnwC">Play on Spotify</a>
+    <a class="btn ghost" href="https://music.apple.com/bw/album/tshimologo/6820217122">Apple Music</a>
+  </div>
+  <div class="nav2"><button type="button" id="s-prev">← Previous</button><button type="button" id="s-next">Next →</button></div>
+</div>
+
+<section id="about" class="about band">
+  <div class="wrap">
+    <img src="img/3199.jpg" alt="Black and white portrait of Vacks99 in glasses and a beanie" loading="lazy">
+    <div>
+      <h2>About Vacks99</h2>
+      <p>Vacks99 is a producer and beatmaker from Botswana who moves easily between Amapiano, Afrobeats, Hip-Hop, R&amp;B and Pop. Behind the decks he is an Amapiano DJ, building sets around log drums, deep basslines and the grooves that keep a floor moving.</p>
+      <p>His latest project, Tshimologo, is a five-track album of soulful private school Amapiano made with Syke Khoisan and released in July 2026. He is managed by TwentyFourSeven Agency.</p>
+      <div class="facts">
+        <div><strong>Amapiano DJ</strong><span>Clubs, festivals and events</span></div>
+        <div><strong>Producer</strong><span>Amapiano, Afrobeats, Hip-Hop, R&amp;B, Pop</span></div>
+        <div><strong>Beatmaker</strong><span>Beats for artists and projects</span></div>
+        <div><strong>Management</strong><span>TwentyFourSeven Agency</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="music" class="music band">
+  <div class="wrap">
+    <div>
+      <h2>Listen everywhere</h2>
+      <p style="color:var(--mute)">Stream his productions, sets and videos wherever you listen.</p>
+      <div class="plat">
+        <a href="https://open.spotify.com/artist/7KhrCLI4GLQ3ezqQ5kSLfN">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1.1M7.2 12.4c3-.9 6.4-.6 9.1 1M7.8 15.3c2.4-.7 5-.5 7.2.8" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          <div><strong>Spotify</strong><span>Follow and stream</span></div><i>→</i></a>
+        <a href="https://music.apple.com/bw/artist/vacks99/1457915246">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fa2d48"/><path d="M15.5 5.5v9.2a2.2 2.2 0 1 1-1.4-2V8.2l-4.6 1v6.9a2.2 2.2 0 1 1-1.4-2V7.4z" fill="#fff"/></svg>
+          <div><strong>Apple Music</strong><span>Albums, singles and more</span></div><i>→</i></a>
+        <a href="https://youtube.com/@vacks99_bw">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>
+          <div><strong>YouTube</strong><span>@vacks99_bw</span></div><i>→</i></a>
+        <a href="https://soundcloud.com/vacks99">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff5500"/><path d="M4 15.5v-3M6 16v-5M8 16v-6M10 16V8.5M12 16V8c2.8-.8 5 1 5.3 3.4a2.3 2.3 0 1 1 .7 4.6H12" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          <div><strong>SoundCloud</strong><span>Mixes, beats and drafts</span></div><i>→</i></a>
+      </div>
+    </div>
+    <img class="shot" src="img/3210.jpg" alt="Vacks99 on Pioneer DJ decks under red and blue neon" loading="lazy">
+  </div>
+</section>
+
+<section id="gallery" class="gallery band">
+  <div class="wrap">
+    <div class="ghead">
+      <h2>Gallery</h2>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous photos">←</button>
+        <button type="button" id="next" aria-label="Next photos">→</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery, scroll sideways, tap a photo to open it"></div>
+  </div>
+</section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <img id="v-img" alt="">
+  <button class="vx" id="v-x" type="button" aria-label="Close">✕</button>
+  <button class="vp" id="v-p" type="button" aria-label="Previous photo">←</button>
+  <button class="vn" id="v-n" type="button" aria-label="Next photo">→</button>
+  <div class="vc"><span id="v-c"></span><div class="dots" id="v-dots"></div></div>
+</div>
+
+<section id="booking" class="booking band">
+  <div class="wrap">
+    <div>
+      <h2>Bookings</h2>
+      <p>For club nights, festivals, private events and production work, contact Vacks99's management.</p>
+      <a class="mgmt" href="https://www.instagram.com/20.four.7_/">TwentyFourSeven Agency →</a>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:bookings@twentyfourseven.co.bw">bookings@twentyfourseven.co.bw</a><button type="button" data-copy="bookings@twentyfourseven.co.bw">Copy</button></dd></div>
+        <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+26771622254">+267 71 622 254</a><button type="button" data-copy="+267 71 622 254">Copy</button></dd></div>
+        <div><dt>Beats and production, direct</dt><dd><a href="mailto:vacks99beats@gmail.com">vacks99beats@gmail.com</a><button type="button" data-copy="vacks99beats@gmail.com">Copy</button></dd></div>
+      </dl>
+      <div class="quick">
+        <a class="btn" href="https://wa.me/26771622254">WhatsApp management</a>
+        <a class="btn ghost" href="mailto:bookings@twentyfourseven.co.bw?subject=Booking%20request%20for%20Vacks99">Email</a>
+      </div>
+    </div>
+    <form id="bookform" novalidate>
+      <h3>Booking request</h3>
+      <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Email or phone<input id="f-email" name="contact" autocomplete="email" required></label>
+      <label>Event date<input id="f-date" name="date" type="date"></label>
+      <label>Event type
+        <select id="f-type" name="type">
+          <option>Club night</option><option>Festival</option><option>Private party</option><option>Wedding</option><option>Corporate event</option><option>Beat or production work</option>
+        </select>
+      </label>
+      <label class="full">Venue and city<input id="f-venue" name="venue"></label>
+      <label class="full">About the event<textarea id="f-msg" name="msg" placeholder="Set length, expected crowd, budget, equipment on site"></textarea></label>
+      <button class="btn" type="submit">Prepare request</button>
+      <div id="sent" role="status">
+        <strong>Your request is ready.</strong> Copy it, then send it by email or WhatsApp to management.
+        <pre id="out"></pre>
+        <div class="row">
+          <button class="btn" type="button" id="copy">Copy request</button>
+          <a class="btn ghost" id="wa" href="https://wa.me/26771622254">Open WhatsApp</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="social band">
+  <div class="wrap">
+    <h2>Follow Vacks99</h2>
+    <div class="links">
+      <a href="https://www.instagram.com/vacks99/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a href="https://www.facebook.com/share/19pP5kdEwb/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.4.3-.5.5-.5z"/></svg>Facebook</a>
+      <a href="https://youtube.com/@vacks99_bw"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 4.5h13A4.5 4.5 0 0 1 23 9v6a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 15V9a4.5 4.5 0 0 1 4.5-4.5zM10 9v6l5.2-3z"/></svg>YouTube</a>
+      <a href="https://open.spotify.com/artist/7KhrCLI4GLQ3ezqQ5kSLfN">Spotify</a>
+      <a href="https://music.apple.com/bw/artist/vacks99/1457915246">Apple Music</a>
+      <a href="https://soundcloud.com/vacks99">SoundCloud</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Vacks99 · Management: TwentyFourSeven Agency</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smooth=calm?'auto':'smooth';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const toastEl=$('toast');let tt;
+  const toast=msg=>{toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)};
+  const copy=async(text,msg)=>{try{await navigator.clipboard.writeText(text);toast(msg||'Copied')}catch{toast('Copy not allowed here, select the text instead')}};
+
+  $('name').innerHTML=[...'VACKS99'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+
+  const words=['Amapiano','Tshimologo out now','Afrobeats','Pacers Live 19 Dec','Hip-Hop','Private school Amapiano','R&B','Pop'];
+  const half=words.map(w=>`<span>${esc(w)}</span>`).join('');
+  $('tick').innerHTML=half+half;
+
+  const prog=$('prog'),hero=$('heroimg');
+  let ticking=false;
+  const onScroll=()=>{
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    prog.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;
+    if(!calm&&h.scrollTop<innerHeight*1.2)hero.style.transform=`translateY(${-h.scrollTop*0.12}px)`;
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  const links=[...document.querySelectorAll('#nav a:not(.book)')],ind=$('ind');
+  const moveInd=a=>{if(!a){ind.style.width='0';return}ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};
+  const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)moveInd(links.find(l=>l.hash==='#'+e.target.id)||null)},{rootMargin:'-45% 0px -50% 0px'});
+  ['gig','album','about','music','gallery','booking'].forEach(id=>spy.observe($(id)));
+
+  const poster=$('poster');
+  if(!calm&&matchMedia('(hover:hover)').matches){
+    poster.addEventListener('pointermove',e=>{const r=poster.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;poster.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.02)`});
+    poster.addEventListener('pointerleave',()=>poster.style.transform='');
+  }
+
+  const gig=new Date(2026,11,19,20,0);
+  const gday=new Date(2026,11,19);
+  const day0=new Date();day0.setHours(0,0,0,0);
+  const tiers=[['Early bird','Ended 31 Oct',new Date(2026,9,31),'P200'],['Phase 1','Ended 30 Nov',new Date(2026,10,30),'P250'],['Phase 2','Until 19 Dec',new Date(2026,11,19),'P300'],['VIP double','Bottle policy',null,'P800']];
+  let cur=false;
+  $('tiers').innerHTML=tiers.map(([n,s,end,p])=>{let c='';if(end){if(day0>end)c='over';else if(!cur){c='now';cur=true}}return `<div class="tier ${c}"><div><strong>${n}</strong>${c==='now'?'<em>On sale now</em>':''}</div><b>${p}</b><small>${end&&day0<=end?s.replace('Ended','Ends'):s}</small></div>`}).join('');
+  $('gigwhen').textContent=gday.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const cells={d:$('cd-d'),h:$('cd-h'),m:$('cd-m'),s:$('cd-s')};
+  const setCell=(el,v)=>{v=String(v).padStart(2,'0');if(el.textContent!==v){el.textContent=v;if(!calm){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}}};
+  let cdTimer=0;
+  const tickCd=()=>{
+    const ms=gig-new Date();
+    if(ms<=0){
+      clearInterval(cdTimer);const c=$('count');
+      if(day0.getTime()===gday.getTime()){c.className='count big';c.textContent='Tonight'}
+      else{c.remove();$('gigkicker').textContent='Recent gig';const t=$('tiers');t&&t.remove()}
+      return;
+    }
+    const s=Math.floor(ms/1000);
+    setCell(cells.d,Math.floor(s/86400));setCell(cells.h,Math.floor(s%86400/3600));setCell(cells.m,Math.floor(s%3600/60));setCell(cells.s,s%60);
+  };
+  cdTimer=setInterval(tickCd,1000);tickCd();
+
+  const tracks=[
+    {t:'Neo Taukobong [The Tribute]',f:'Faith Strings',d:'A heartfelt tribute that honours a life, a legacy and the memories that keep inspiring. Warm chords, emotive strings and deep private school Amapiano grooves reflect on love, loss and the lasting mark of someone who shaped the journey, with Faith Strings adding spiritual depth.'},
+    {t:'Dithapelo',f:'Hymnist’s',d:'A spiritual journey built on the power of prayer and unwavering faith. Atmospheric private school Amapiano textures carry Hymnist’s vocals through seeking guidance, finding strength in hard times and trusting God’s timing.'},
+    {t:'Sione',f:'',d:'Inspired by Mount Zion as a symbol of God’s presence, hope and unshakable promises. Soulful melodies and deep, atmospheric production invite a moment of faith, peace and reflection.'},
+    {t:'Lea Nkutlwa',f:'',d:'A moving prayer of faith and surrender, asking to be heard in every cry. Soulful melodies and a deep Amapiano sound build an atmosphere of hope, worship and trust.'},
+    {t:'Tsholofelo',f:'Faith Strings',d:'An uplifting anthem of hope and unwavering faith. Faith Strings’ soulful guitars ride deep, atmospheric tribal production, encouraging listeners to hold on in every season.',len:'6:52'}
+  ];
+  const first=d=>{const s=d.split('. ')[0];return s.length>72?s.slice(0,70)+'…':s};
+  const tl=$('tracks');
+  tl.innerHTML=tracks.map((x,i)=>`<li><button class="track" type="button" data-i="${i}"><span class="n">${i+1}</span><span><strong>${esc(x.t)}</strong><small>${x.f?'feat. '+esc(x.f)+' · ':''}${esc(first(x.d))}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>`).join('');
+
+  const rec=$('record'),deck=$('deck');
+  let ang=0,vel=0,spinTarget=0,dragging=false,lastA=0,lastT=0;
+
+  const sheet=$('sheet'),scrim=$('scrim');
+  let si=-1,lastFocus=null;
+  const fill=i=>{si=(i+tracks.length)%tracks.length;const x=tracks[si];$('s-num').textContent=`Track ${si+1} of ${tracks.length}${x.len?' · '+x.len:''}`;$('s-title').textContent=x.t;$('s-feat').textContent=x.f?'feat. '+x.f:'Vacks99 & Syke Khoisan';$('s-desc').textContent=x.d;tl.querySelectorAll('.track').forEach((b,j)=>b.classList.toggle('on',j===si));deck.classList.add('playing');spinTarget=2.2};
+  const openSheet=i=>{lastFocus=document.activeElement;fill(i);sheet.classList.add('open');scrim.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('grab').focus({preventScroll:true})};
+  const closeSheet=()=>{sheet.classList.remove('open');scrim.classList.remove('open');sheet.style.transform='';sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true})};
+  tl.addEventListener('click',e=>{const b=e.target.closest('.track');if(b)openSheet(+b.dataset.i)});
+  scrim.addEventListener('click',closeSheet);
+  $('s-prev').addEventListener('click',()=>fill(si-1));
+  $('s-next').addEventListener('click',()=>fill(si+1));
+  {
+    const g=$('grab');let y0=null,dy=0,moved=false;
+    g.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;g.setPointerCapture(e.pointerId);sheet.classList.add('drag')});
+    g.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);if(dy>4)moved=true;sheet.style.transform=`translateY(${dy}px)`});
+    const end=()=>{if(y0===null)return;y0=null;sheet.classList.remove('drag');if(dy>90||!moved)closeSheet();else sheet.style.transform=''};
+    g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  }
+
+  const angleAt=e=>{const r=rec.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+  rec.addEventListener('pointerdown',e=>{dragging=true;rec.setPointerCapture(e.pointerId);lastA=angleAt(e);lastT=performance.now();vel=0;deck.classList.add('playing')});
+  rec.addEventListener('pointermove',e=>{if(!dragging)return;const a=angleAt(e);let d=a-lastA;if(d>180)d-=360;if(d<-180)d+=360;const now=performance.now();ang+=d;vel=d/Math.max(8,now-lastT)*16;lastA=a;lastT=now;if(calm)rec.style.transform=`rotate(${ang}deg)`});
+  const rel=()=>{if(!dragging)return;dragging=false;if(Math.abs(vel)>3)toast(vel>0?'Spinning':'Rewind!')};
+  rec.addEventListener('pointerup',rel);rec.addEventListener('pointercancel',rel);
+  rec.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?6:-6;deck.classList.add('playing')}});
+  let deckVisible=true;
+  const deckObs=new IntersectionObserver(es=>{deckVisible=es[0].isIntersecting});deckObs.observe(deck);
+  const loop=()=>{
+    if(deckVisible){if(!dragging){vel+=(spinTarget-vel)*0.02;ang+=vel}rec.style.transform=`rotate(${ang}deg)`}
+    requestAnimationFrame(loop);
+  };
+  if(!calm)requestAnimationFrame(loop);
+
+  const pics=[
+    ['3210','Vacks99 on Pioneer DJ decks under red and blue neon'],
+    ['3194','Vacks99 on the decks, black and white'],
+    ['3207','Vacks99 under blue and pink club lights'],
+    ['3192','Portrait of Vacks99 in a leather jacket'],
+    ['3204','Vacks99 standing in a crowd outdoors'],
+    ['3205','Vacks99 at the mixer in purple light'],
+    ['3197','Studio fashion shot of Vacks99 with coat and bag'],
+    ['3201','Vacks99 under a palm tree'],
+    ['3200','Vacks99 with a group of friends'],
+    ['3202','Vacks99 outside a house in a Restore tee'],
+    ['3196','Vacks99 with a scarf over his shoulders'],
+    ['3209','Vacks99 in a Raiders jersey with a bandana'],
+    ['3206','Vacks99 mixing on CDJs in a lounge'],
+    ['3195','Silhouette of Vacks99 in a cap']
+  ];
+  const strip=$('strip');
+  pics.forEach(([n,alt],i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.setAttribute('aria-label','Open photo: '+alt);const im=document.createElement('img');im.src='img/'+n+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);strip.appendChild(b)});
+  const step=dir=>strip.scrollBy({left:dir*Math.max(260,strip.clientWidth*.7),behavior:smooth});
+  $('prev').addEventListener('click',()=>step(-1));
+  $('next').addEventListener('click',()=>step(1));
+  strip.addEventListener('keydown',e=>{if(e.target!==strip)return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+  const viewer=$('viewer'),vimg=$('v-img'),dots=$('v-dots');
+  dots.innerHTML=pics.map(()=>'<i></i>').join('');
+  let vi=0,vOpen=false,vFocus=null;
+  const show=(i,dir=0)=>{vi=(i+pics.length)%pics.length;vimg.src='img/'+pics[vi][0]+'.jpg';vimg.alt=pics[vi][1];$('v-c').textContent=`${vi+1} / ${pics.length}`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===vi));if(dir&&!calm){vimg.style.transition='none';vimg.style.transform=`translateX(${dir*60}px)`;vimg.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{vimg.style.transition='';vimg.style.transform='';vimg.style.opacity='1'}))}else{vimg.style.transform='';vimg.style.opacity='1'}};
+  const openV=i=>{vFocus=document.activeElement;show(i);vOpen=true;viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('v-x').focus({preventScroll:true})};
+  const closeV=()=>{vOpen=false;viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('lock');vimg.style.transform='';viewer.style.background='';if(vFocus)vFocus.focus({preventScroll:true})};
+  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openV(+b.dataset.i)});
+  $('v-x').addEventListener('click',closeV);
+  $('v-p').addEventListener('click',()=>show(vi-1,-1));
+  $('v-n').addEventListener('click',()=>show(vi+1,1));
+  {
+    let x0=null,y0=0,dx=0,dy=0;
+    viewer.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY;dx=dy=0;viewer.classList.add('drag')});
+    viewer.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;dy=e.clientY-y0;if(Math.abs(dy)>Math.abs(dx)&&dy>0){vimg.style.transform=`translateY(${dy}px) scale(${1-Math.min(dy,400)/1600})`;viewer.style.background=`rgba(0,0,0,${1-Math.min(dy,300)/450})`}else vimg.style.transform=`translateX(${dx}px)`});
+    const up=()=>{if(x0===null)return;x0=null;viewer.classList.remove('drag');
+      if(dy>110&&Math.abs(dy)>Math.abs(dx))closeV();
+      else if(Math.abs(dx)>60)show(vi+(dx<0?1:-1),dx<0?1:-1);
+      else{vimg.style.transform='';viewer.style.background=''}};
+    viewer.addEventListener('pointerup',up);viewer.addEventListener('pointercancel',up);
+  }
+
+  addEventListener('keydown',e=>{
+    if(vOpen){if(e.key==='Escape')closeV();if(e.key==='ArrowRight')show(vi+1,1);if(e.key==='ArrowLeft')show(vi-1,-1)}
+    else if(sheet.classList.contains('open')){if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')fill(si+1);if(e.key==='ArrowLeft')fill(si-1)}
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,'Copied '+b.dataset.copy)));
+
+  $('yr').textContent=new Date().getFullYear();
+  const form=$('bookform'),sent=$('sent'),out=$('out');
+  const val=id=>$(id).value.trim();
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const miss=['f-name','f-email'].filter(id=>!val(id));
+    ['f-name','f-email'].forEach(id=>$(id).classList.toggle('bad',miss.includes(id)));
+    if(miss.length){$(miss[0]).focus();toast('Add your name and a way to reach you');return}
+    out.textContent=`Booking request for Vacks99\n\nName: ${val('f-name')}\nContact: ${val('f-email')}\nDate: ${val('f-date')||'TBC'}\nEvent: ${val('f-type')}\nVenue: ${val('f-venue')||'TBC'}\n\n${val('f-msg')}`;
+    $('wa').href='https://wa.me/26771622254?text='+encodeURIComponent(out.textContent);
+    sent.style.display='block';
+    sent.scrollIntoView({block:'nearest',behavior:smooth});
+  });
+  ['f-name','f-email'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('bad')));
+  $('copy').addEventListener('click',()=>copy(out.textContent,'Booking request copied'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
