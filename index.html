@@ -408,7 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div><strong>SoundCloud</strong><span>Mixes, beats and drafts</span></div><i>→</i></a>
       </div>
     </div>
-    <div class="liquid" id="liquid"><img class="shot" id="shot" src="img/3210.jpg" alt="Vacks99 on Pioneer DJ decks under red and blue neon" loading="lazy"><small id="liqhint" hidden>Touch the photo</small></div>
+    <div class="liquid" id="liquid"><img class="shot" id="shot" src="img/3210-hd.jpg" alt="Vacks99 on Pioneer DJ decks under red and blue neon" loading="lazy"><small id="liqhint" hidden>Touch the photo</small></div>
   </div>
 </section>
 
@@ -624,23 +624,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   if(!calm)requestAnimationFrame(loop);
 
   const pics=[
-    ['3210','Vacks99 on Pioneer DJ decks under red and blue neon'],
-    ['3194','Vacks99 on the decks, black and white'],
     ['3207','Vacks99 under blue and pink club lights'],
     ['3192','Portrait of Vacks99 in a leather jacket'],
+    ['3194','Vacks99 on the decks, black and white'],
+    ['3201','Vacks99 under a palm tree'],
     ['3204','Vacks99 standing in a crowd outdoors'],
     ['3205','Vacks99 at the mixer in purple light'],
     ['3197','Studio fashion shot of Vacks99 with coat and bag'],
-    ['3201','Vacks99 under a palm tree'],
+    ['3210','Vacks99 on Pioneer DJ decks under red and blue neon'],
+    ['3209','Vacks99 in a Raiders jersey with a bandana'],
     ['3200','Vacks99 with a group of friends'],
     ['3202','Vacks99 outside a house in a Restore tee'],
     ['3196','Vacks99 with a scarf over his shoulders'],
-    ['3209','Vacks99 in a Raiders jersey with a bandana'],
     ['3206','Vacks99 mixing on CDJs in a lounge'],
     ['3195','Silhouette of Vacks99 in a cap']
   ];
   const strip=$('strip');
-  pics.forEach(([n,alt],i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.setAttribute('aria-label','Open photo: '+alt);const im=document.createElement('img');im.src='img/'+n+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);strip.appendChild(b)});
+  pics.forEach(([n,alt],i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.setAttribute('aria-label','Open photo: '+alt);const im=document.createElement('img');im.src='img/'+(n==='3210'?'3210-hd':n)+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);strip.appendChild(b)});
   const step=dir=>strip.scrollBy({left:dir*Math.max(260,strip.clientWidth*.7),behavior:smooth});
   $('prev').addEventListener('click',()=>step(-1));
   $('next').addEventListener('click',()=>step(1));
@@ -649,7 +649,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const viewer=$('viewer'),vimg=$('v-img'),dots=$('v-dots');
   dots.innerHTML=pics.map(()=>'<i></i>').join('');
   let vi=0,vOpen=false,vFocus=null;
-  const show=(i,dir=0)=>{vi=(i+pics.length)%pics.length;vimg.src='img/'+pics[vi][0]+'.jpg';vimg.alt=pics[vi][1];$('v-c').textContent=`${vi+1} / ${pics.length}`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===vi));if(dir&&!calm){vimg.style.transition='none';vimg.style.transform=`translateX(${dir*60}px)`;vimg.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{vimg.style.transition='';vimg.style.transform='';vimg.style.opacity='1'}))}else{vimg.style.transform='';vimg.style.opacity='1'}};
+  const show=(i,dir=0)=>{vi=(i+pics.length)%pics.length;vimg.src='img/'+(pics[vi][0]==='3210'?'3210-hd':pics[vi][0])+'.jpg';vimg.alt=pics[vi][1];$('v-c').textContent=`${vi+1} / ${pics.length}`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===vi));if(dir&&!calm){vimg.style.transition='none';vimg.style.transform=`translateX(${dir*60}px)`;vimg.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{vimg.style.transition='';vimg.style.transform='';vimg.style.opacity='1'}))}else{vimg.style.transform='';vimg.style.opacity='1'}};
   const openV=i=>{vFocus=document.activeElement;show(i);vOpen=true;viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('v-x').focus({preventScroll:true})};
   const closeV=()=>{vOpen=false;viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('lock');vimg.style.transform='';viewer.style.background='';if(vFocus)vFocus.focus({preventScroll:true})};
   strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openV(+b.dataset.i)});
